@@ -1,9 +1,12 @@
-ansible-vault-rotate (2.1.0+verify1) unstable; urgency=medium
+ansible-vault-rotate (2.1.0-1) UNRELEASED; urgency=medium
 
-  * Package upstream 2.1.0 for the fleet, carrying the local change that
-    verifies a rekeyed secret still decrypts to its original value and
-    refuses to write the file when it does not.
-  * Depend on the packaged ansible-core and python3-inquirerpy rather than
+  * Initial packaging. Snapshot entries are generated at build time by
+    .forgejo/registry-upload and never committed.
+  * Carries the local change that verifies a rekeyed secret still decrypts
+    to its original value and refuses to write the file when it does not.
+  * Carries the local change that registers the vault secrets with
+    ansible-core's ambient context, so the suite passes on 2.19 and later.
+  * Depends on the packaged ansible-core and python3-inquirerpy rather than
     pulling either from PyPI.
 
- -- Robert August Vincent II <pillarsdotnet@gmail.com>  Sat, 26 Dec 2026 22:16:01 -0500
+ -- Robert August Vincent II <pillarsdotnet@gmail.com>  Sun, 27 Dec 2026 09:00:00 -0500
