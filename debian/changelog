@@ -6,6 +6,10 @@ ansible-vault-rotate (2.1.0-1) UNRELEASED; urgency=medium
     to its original value and refuses to write the file when it does not.
   * Carries the local change that registers the vault secrets with
     ansible-core's ambient context, so the suite passes on 2.19 and later.
+  * Carries the local change that raises the declared Python floor to 3.11
+    and regenerates poetry.lock against it, which is what clears the
+    vulnerable ansible-core, cryptography and jinja2 pins upstream's
+    development environment was stuck on.
   * Depends on the packaged ansible-core and python3-inquirerpy rather than
     pulling either from PyPI.
 

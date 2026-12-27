@@ -30,7 +30,7 @@ include = [
 ]
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.11"
 ansible-core = "^2.9.0"
 inquirerpy = "^0.3.4"
 
