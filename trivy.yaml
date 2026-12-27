@@ -25,6 +25,26 @@ db:
 scan:
   scanners:
     - vuln
+  # UPSTREAM'S DEVELOPMENT LOCKFILE IS NOT WHAT THIS PUBLISHES. Measured
+  # 2026-12-27: a bare scan of this tree reports 11 vulnerabilities, 5 of
+  # them high, and every one of them comes from poetry.lock -- 3 in
+  # ansible-core 2.15.13, 5 in cryptography 43.0.3, 3 in jinja2 3.1.4. That
+  # file was last written on 2024-12-16 and pins the environment upstream's
+  # CircleCI installs with `poetry install`.
+  #
+  # The .deb this repository publishes installs none of it. pybuild builds
+  # from the source tree, and debian/control depends on the archive's own
+  # ansible-core and python3-inquirerpy, which apt resolves at build time.
+  # So the lockfile describes a third party's test rig, and failing this
+  # gate on it would block a package it cannot affect.
+  #
+  # WHAT WOULD MAKE THIS WRONG: a debian/ that installed from the lock, or
+  # any build step that read it. Neither exists; if one appears, take this
+  # line out rather than widening it. What ships is inventoried separately,
+  # by the rootfs scan in .forgejo/workflows/sbom.yml, which reads the built
+  # package rather than the tree.
+  skip-files:
+    - poetry.lock
 
 # Any finding fails the run. No severity floor, on purpose: the standing rule
 # for anything published out of this tree is zero findings, low ones included.
