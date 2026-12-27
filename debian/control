@@ -1,0 +1,35 @@
+Source: ansible-vault-rotate
+Section: admin
+Priority: optional
+Maintainer: Robert August Vincent II <pillarsdotnet@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-python,
+               pybuild-plugin-pyproject,
+               python3-all,
+               python3-poetry-core,
+# The suite gates the build, so its dependencies are build dependencies.
+# Without them the build fails on a clean builder while passing on any
+# machine that happens to have ansible installed.
+               ansible-core,
+               python3-inquirerpy,
+               python3-pytest,
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/trustedshops-public/python-ansible-vault-rotate
+
+Package: ansible-vault-rotate
+Architecture: all
+Depends: ${python3:Depends},
+         ${misc:Depends},
+         ansible-core,
+         python3-inquirerpy,
+Description: rotate the passphrase of ansible-vault files and inline secrets
+ Changes the passphrase protecting every ansible-vault secret in a project,
+ including secrets written inline in YAML as !vault blocks. The ansible-vault
+ command's own rekey handles whole encrypted files only, and silently leaves
+ inline values encrypted under the old passphrase.
+ .
+ Each rekeyed secret is decrypted again with the new passphrase and compared
+ against its original, so a rotation that altered a value fails instead of
+ writing it. Without that check the damage is undetectable: the file still
+ parses and the new passphrase still opens it.

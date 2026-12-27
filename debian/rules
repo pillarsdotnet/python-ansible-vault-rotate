@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = ansible-vault-rotate
+
+# Run the suite against the source tree rather than the one pybuild builds.
+#
+# Upstream's pyproject excludes **/*_test.py and **/__testdata__/** from the
+# wheel, so the built tree holds one test file and none of its fixtures:
+# letting pybuild test it reported "4 passed" while 35 of 39 tests, the
+# verification tests among them, were never collected. Staging the missing
+# files into the built tree fixes the collection and creates a worse
+# problem, because dh_install then ships them - two attempts at pruning
+# them again afterwards left 32 and then 16 test files in the .deb.
+#
+# The source tree already holds the tests, the fixtures and the same pure
+# Python modules, so testing it runs all 39 and leaves nothing to clean up.
+override_dh_auto_test:
+	python3 -m pytest ansible_vault_rotate -q
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
